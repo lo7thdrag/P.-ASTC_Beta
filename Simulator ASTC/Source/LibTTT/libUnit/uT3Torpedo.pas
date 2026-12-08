@@ -1353,7 +1353,11 @@ begin
   if not vFilter.Show(pftSubsurface, 'Torpedo', 'Weapon engagements') then
     Exit;
 
-  if not Visible then Exit;
+  if not Visible then
+    Exit;
+
+  if (vGameDataSetting.Role in [1, 2]) and not (isInstructor or isWasdal) then
+  Exit;
 
   if FLaunching then
   begin

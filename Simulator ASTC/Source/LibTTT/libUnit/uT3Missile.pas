@@ -1387,6 +1387,9 @@ begin
   if not Visible then Exit;
   if not Planned then Exit;
 
+  if (vGameDataSetting.Role in [1, 3]) and not (isInstructor or isWasdal) then
+    Exit;
+
   if (FLaunching) then
   begin
     FTacticalSymbol.SpeedVector.Speed   := 60;

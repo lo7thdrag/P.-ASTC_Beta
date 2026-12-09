@@ -361,6 +361,9 @@ begin
   FTacticalSymbol.isVehicle := false;
   FHalfTacticalSymbol.isVehicle := false;
 
+  if (vGameDataSetting.Role in [1, 2]) and not (isInstructor or isWasdal) then
+    Exit;
+
   if FLaunch then
   begin
     FTacticalSymbol.SetTextVisibility(Visible);

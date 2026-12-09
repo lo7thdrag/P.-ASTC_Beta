@@ -659,6 +659,9 @@ begin
 
   FTacticalSymbol.isVehicle := false;
 
+  if (vGameDataSetting.Role in [1, 3]) and not (isInstructor or isWasdal) then
+  Exit;
+
   if Launched then begin
     FTacticalSymbol.SpeedVector.Speed   := 0;
     FTacticalSymbol.SpeedVector.Visible := True;

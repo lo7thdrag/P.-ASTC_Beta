@@ -50,6 +50,7 @@ type
     FPI       : TRecPlatform_Instance; // tambahan
     FSonar    : TSonar_On_Board; // tambahan
     FMySensorOnBoard : Boolean;
+    FMySonobuoyOnBoard : Boolean ;
 
     constructor Create;
     destructor Destroy;override;
@@ -98,6 +99,7 @@ begin
   FSonar          := TSonar_On_Board.Create; //tambahan
   FPOD            := TList.Create;
   FMySensorOnBoard:= True;
+  FMySonobuoyOnBoard := True;
 end;
 
 destructor TSonobuoy_On_Board.Destroy;

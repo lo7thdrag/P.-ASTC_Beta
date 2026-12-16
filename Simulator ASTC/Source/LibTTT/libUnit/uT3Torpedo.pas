@@ -1346,6 +1346,17 @@ procedure TT3Torpedo.Draw(aCnv: tCanvas);
 var
   X1, Y1, X2, Y2 : integer;
 begin
+  if not (isInstructor or isWasdal) then
+  begin
+
+    if vGameDataSetting.Role in [1, 2] then
+      Exit;
+
+    if (UnitDefinition is TTorpedo_On_Board) and
+       not TTorpedo_On_Board(UnitDefinition).FMyTorpedoOnBoard then
+      Exit;
+  end;
+
   inherited;
 
   FTacticalSymbol.isVehicle := false;
@@ -1355,9 +1366,6 @@ begin
 
   if not Visible then
     Exit;
-
-  if (vGameDataSetting.Role in [1, 2]) and not (isInstructor or isWasdal) then
-  Exit;
 
   if FLaunching then
   begin

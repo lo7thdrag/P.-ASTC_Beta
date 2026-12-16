@@ -1376,6 +1376,16 @@ procedure TT3Missile.Draw(aCnv: tCanvas);
 var
   xPos, yPos, tHAFO_X, tHAFO_Y : Integer;
 begin
+  if not (isInstructor or isWasdal) then
+  begin
+   if vGameDataSetting.Role in [1, 3] then
+    Exit;
+
+   if (UnitDefinition is TMissile_On_Board) and
+     not TMissile_On_Board(UnitDefinition).FMyMissileOnBoard then
+    Exit;
+  end;
+
   inherited;
 
   FTacticalSymbol.isVehicle := false;
@@ -1386,9 +1396,6 @@ begin
 
   if not Visible then Exit;
   if not Planned then Exit;
-
-  if (vGameDataSetting.Role in [1, 3]) and not (isInstructor or isWasdal) then
-    Exit;
 
   if (FLaunching) then
   begin

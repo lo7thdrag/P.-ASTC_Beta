@@ -353,6 +353,16 @@ procedure TT3Sonobuoy.Draw(aCnv: TCanvas);
 //  color   : TCOlor;
 //  flag    : Integer;
 begin
+  if not (isInstructor or isWasdal) then
+  begin
+    if vGameDataSetting.Role in [1, 2] then
+      Exit;
+
+    if (UnitDefinition is TSonobuoy_On_Board) and
+       not TSonobuoy_On_Board(UnitDefinition).FMySonobuoyOnBoard then
+      Exit;
+  end;
+
   inherited;
 
   if not (Visible and vFilter.Show(pftSubsurface, 'Sonobuoys', 'Tracks')) then
@@ -360,9 +370,6 @@ begin
 
   FTacticalSymbol.isVehicle := false;
   FHalfTacticalSymbol.isVehicle := false;
-
-  if (vGameDataSetting.Role in [1, 2]) and not (isInstructor or isWasdal) then
-    Exit;
 
   if FLaunch then
   begin

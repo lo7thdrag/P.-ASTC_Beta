@@ -599,15 +599,22 @@ end;
 
 procedure TT3Mine.Draw(aCnv: tCanvas);
 begin
+  if not (isInstructor or isWasdal) then
+  begin
+    if vGameDataSetting.Role in [1, 2] then
+      Exit;
+
+    if (UnitDefinition is TMine_On_Board) and
+       not TMine_On_Board(UnitDefinition).FMyMineOnBoard then
+      Exit;
+  end;
+
   inherited;
 
   FTacticalSymbol.isVehicle := false;
 
   if not Visible then
     exit;
-
-  if (vGameDataSetting.Role in [1, 2]) and not (isInstructor or isWasdal) then
-  Exit;
 
   if Launched then begin
     FTacticalSymbol.SpeedVector.Speed   := 0;

@@ -654,13 +654,25 @@ end;
 
 procedure TT3Bomb.Draw(aCnv: tCanvas);
 begin
+  if not (isInstructor or isWasdal) then
+  begin
+//    if not (Self is TT3Mine) then
+//    begin
+//      if vGameDataSetting.Role in [1, 3] then
+//        Exit;
+//
+//      if (UnitDefinition is TBomb_Definition) and
+//         not TBomb_Definition(UnitDefinition).FMyBombOnBoard then
+//        Exit;
+//    end;
+  end;
+
   inherited;
   if not Visible then exit;
 
   FTacticalSymbol.isVehicle := false;
 
-  if (vGameDataSetting.Role in [1, 3]) and not (isInstructor or isWasdal) then
-  Exit;
+
 
   if Launched then begin
     FTacticalSymbol.SpeedVector.Speed   := 0;

@@ -195,7 +195,7 @@ type
 implementation
 
 uses
-  uT3Radar, newClassASTT, uT3Sensor, uFilter;
+  uT3Radar, newClassASTT, uT3Sensor, uFilter,uDBAsset_Weapon;
 
 //================================================================================
 { TT3Missile_SS } //Surface to Surface Missile
@@ -289,6 +289,16 @@ var
 
   xPos, yPos : integer;
 begin
+  if not (isInstructor or isWasdal) then
+  begin
+    if vGameDataSetting.Role in [1, 3] then
+      Exit;
+
+    if (UnitDefinition is TMissile_On_Board) and
+       not TMissile_On_Board(UnitDefinition).FMyMissileOnBoard then
+      Exit;
+  end;
+
   if not vFilter.Show(pftAir, 'Surface-to-surface missile', 'Weapon engagements') then
     Exit;
 

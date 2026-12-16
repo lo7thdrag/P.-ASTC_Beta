@@ -42,6 +42,12 @@ type
 
     procedure SetSonobuoyByRole(aList: TList);
 
+    procedure SetMineByRole (aList: TList);
+    procedure SetTorpedoByRole (aList: TList);
+    procedure SetMissileByRole (aList: TList);
+    procedure SetGunByRole (aList: TList);
+    procedure SetBombByRole (aList: TList);
+
   protected
     function  getMemberInteger(const index: integer): Integer;
     function  getMemberString(const index: integer): string;
@@ -151,7 +157,7 @@ implementation
 uses
   SysUtils, uSimContainers, ufProgress, uDBAsset_Vehicle, Dialogs,
   uDBAsset_Runtime_Platform_Library, uDBAsset_Embark_Library, uBrigadePersonel,
-  uDBAsset_Radar,uDBAsset_Sonar,uDBAsset_Sensor;
+  uDBAsset_Radar,uDBAsset_Sonar,uDBAsset_Sensor, uDBAsset_Weapon;
 { TT3DBScenario }
 
 
@@ -802,11 +808,16 @@ begin
 
       //weapon fit on Board
       dmTTT.getAllMissile_OnBoard2(vIndex,0, Pi.Vehicle.Missiles  );
+      SetMissileByRole(Pi.Vehicle.Missiles);
       dmTTT.getAllTorpedo_OnBoard(vIndex,0, Pi.Vehicle.Torpedos  );
+      SetTorpedoByRole(Pi.Vehicle.Torpedos);
       dmTTT.GetAllHybrid_On_Board(vIndex, Pi.Vehicle.Hybrids   );
       dmTTT.getAllMines_OnBoard(vIndex,0 , Pi.Vehicle.Mines );
+      SetMineByRole(Pi.Vehicle.Mines);
       dmTTT.GetAllBomb(vIndex, Pi.Vehicle.Bombs);
+      SetBombByRole(Pi.Vehicle.Bombs);
       dmTTT.GetAllGun(vIndex, Pi.Vehicle.Guns);
+      SetGunByRole(Pi.Vehicle.Guns);
 
       dmTTT.getAllAcoustic_Decoy_On_Board(vIndex, pi.Vehicle.Acoustic_Decoys);
       dmTTT.getAllAir_Bubble_Mount(vIndex, pi.Vehicle.Air_Bubble_Mount);
@@ -1172,6 +1183,42 @@ begin
     FOnGetExternalCom(Self);
 end;
 
+procedure TT3DBScenario.SetBombByRole(aList: TList);
+var
+  j: integer;
+  Bomb: TObject;
+begin
+  for j := 0 to aList.Count - 1 do
+  begin
+    Bomb := aList[j];
+
+    if not Assigned(Bomb) then
+      Continue;
+
+    if Bomb is TBomb_Definition then
+    begin
+      case vGameDataSetting.Role of
+        1:
+        begin
+          {$REGION ' Navigasi '}
+          TBomb_Definition(Bomb).FMyBombOnBoard := False;
+          {$ENDREGION}
+        end;
+        3:
+        begin
+          {$REGION ' BawahAir '}
+          TBomb_Definition(Bomb).FMyBombOnBoard := False;
+          {$ENDREGION}
+        end
+        else
+        begin
+          TBomb_Definition(Bomb).FMyBombOnBoard := True;
+        end;
+      end;
+    end;
+  end;
+end;
+
 procedure TT3DBScenario.SetEOByRole(aList: TList);
 var
   j: integer;
@@ -1280,6 +1327,42 @@ begin
   end;
 end;
 
+procedure TT3DBScenario.SetGunByRole(aList: TList);
+var
+  j: integer;
+  Gun: TObject;
+begin
+  for j := 0 to aList.Count - 1 do
+  begin
+    Gun := aList[j];
+
+    if not Assigned(Gun) then
+      Continue;
+
+    if Gun is TGun_Definition then
+    begin
+      case vGameDataSetting.Role of
+        1:
+        begin
+          {$REGION ' Navigasi '}
+          TGun_Definition(Gun).FMyGunDefinition := False;
+          {$ENDREGION}
+        end;
+        3:
+        begin
+          {$REGION ' BawahAir '}
+          TGun_Definition(Gun).FMyGunDefinition := False;
+          {$ENDREGION}
+        end
+        else
+        begin
+          TGun_Definition(Gun).FMyGunDefinition := True;
+        end;
+      end;
+    end;
+  end;
+end;
+
 procedure TT3DBScenario.SetIFFByRole(aList: TList);
 var
   j: integer;
@@ -1346,6 +1429,78 @@ begin
         else
         begin
           TMAD_Sensor_On_Board(sensor).FMySensorOnBoard := True;
+        end;
+      end;
+    end;
+  end;
+end;
+
+procedure TT3DBScenario.SetMineByRole(aList: TList);
+Var
+ j: integer;
+  Mine: TObject;
+begin
+  for j := 0 to aList.Count - 1 do
+  begin
+    Mine := aList[j];
+
+    if not Assigned(Mine) then
+      Continue;
+
+    if Mine is TMine_On_Board then
+    begin
+      case vGameDataSetting.Role of
+        1:
+        begin
+          {$REGION ' Navigasi '}
+          TMine_On_Board(Mine).FMyMineOnBoard := False;
+          {$ENDREGION}
+        end;
+        2:
+        begin
+          {$REGION ' AtasAir '}
+          TMine_On_Board(Mine).FMyMineOnBoard := False;
+          {$ENDREGION}
+        end
+        else
+        begin
+          TMine_On_Board(Mine).FMyMineOnBoard := True;
+        end;
+      end;
+    end;
+  end;
+end;
+
+procedure TT3DBScenario.SetMissileByRole(aList: TList);
+var
+  j: integer;
+  missile: TObject;
+begin
+  for j := 0 to aList.Count - 1 do
+  begin
+    missile := aList[j];
+
+    if not Assigned(missile) then
+      Continue;
+
+    if missile is TMissile_On_Board then
+    begin
+      case vGameDataSetting.Role of
+        1:
+        begin
+          {$REGION ' Navigasi '}
+          TMissile_On_Board(missile).FMyMissileOnBoard := False;
+          {$ENDREGION}
+        end;
+        3:
+        begin
+          {$REGION ' BawahAir '}
+          TMissile_On_Board(missile).FMyMissileOnBoard := False;
+          {$ENDREGION}
+        end
+        else
+        begin
+          TMissile_On_Board(missile).FMyMissileOnBoard := True;
         end;
       end;
     end;
@@ -1444,17 +1599,56 @@ begin
         begin
           {$REGION ' Navigasi '}
           TSonobuoy_On_Board(sensor).FMySensorOnBoard := False;
+          TSonobuoy_On_Board(sensor).FMySonobuoyOnBoard := False;
           {$ENDREGION}
         end;
         2:
         begin
           {$REGION ' AtasAir '}
           TSonobuoy_On_Board(sensor).FMySensorOnBoard := False;
+          TSonobuoy_On_Board(sensor).FMySonobuoyOnBoard := False;
           {$ENDREGION}
         end;
         else
         begin
           TSonobuoy_On_Board(sensor).FMySensorOnBoard := True;
+          TSonobuoy_On_Board(sensor).FMySonobuoyOnBoard := True;
+        end;
+      end;
+    end;
+  end;
+end;
+
+procedure TT3DBScenario.SetTorpedoByRole(aList: TList);
+Var
+ j: integer;
+ Torpedo: TObject;
+begin
+  for j := 0 to aList.Count - 1 do
+  begin
+    Torpedo := aList[j];
+
+    if not Assigned(Torpedo) then
+      Continue;
+
+    if Torpedo is TTorpedo_On_Board then
+    begin
+      case vGameDataSetting.Role of
+        1:
+        begin
+          {$REGION ' Navigasi '}
+          TTorpedo_On_Board(Torpedo).FMyTorpedoOnBoard := False;
+          {$ENDREGION}
+        end;
+        2:
+        begin
+          {$REGION ' AtasAir '}
+          TTorpedo_On_Board(Torpedo).FMyTorpedoOnBoard := False;
+          {$ENDREGION}
+        end
+        else
+        begin
+          TTorpedo_On_Board(Torpedo).FMyTorpedoOnBoard := True;
         end;
       end;
     end;

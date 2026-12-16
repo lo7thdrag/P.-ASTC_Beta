@@ -22,6 +22,7 @@ type
     FPattern_Missile  : TList;
     FNote         : TNote_Storage ;
     FVehicle      : TVehicle_Definition;
+    FMyMissileOnBoard : Boolean;
 
     constructor Create;
     destructor Destroy;override;
@@ -42,6 +43,7 @@ type
     FLaunch       : TRecFitted_Weap_Launcher_On_Board;
     FLaunchs      : TList;
     FAspectPOH    : TList; // list of TTorpedo_POH_Modifier
+    FMyTorpedoOnBoard : Boolean;
 
     constructor Create;
     destructor Destroy;override;
@@ -61,6 +63,7 @@ type
     FScript_Mine   : TList;
     FPattern_Mine  : TList;
     FVehicle       : TVehicle_Definition;
+    FMyMineOnBoard : Boolean;
 
     constructor Create;
     destructor Destroy;override;
@@ -86,6 +89,7 @@ type
     FPOH      : TList;
     FNote     : TNote_Storage ;
     FPoint    : TPoint_Effect_On_Board;
+    FMyGunDefinition : Boolean;
 
     constructor Create;
     destructor Destroy;override;
@@ -99,10 +103,11 @@ type
     FPOH          : TList;
     FNote         : TNote_Storage ;
    	FPoint        : TPoint_Effect_On_Board;
+    FMyBombOnBoard: Boolean;
 
     constructor Create;
     destructor Destroy;override;
-  end;         
+  end;
 
 implementation
 
@@ -110,12 +115,14 @@ implementation
 
 constructor TMissile_On_Board.Create;
 begin
+  inherited;
   FPI               := TPlatform_Instance.Create;
   FBlind            := TList.Create;
   FScript_Missile   := TList.Create;
   FPattern_Missile  := TList.Create;
   FVehicle          := TVehicle_Definition.Create;
   FLaunchs          := TList.Create;
+  FMyMissileOnBoard := True;
 
 end;
 
@@ -158,6 +165,7 @@ end;
 
 constructor TTorpedo_On_Board.Create;
 begin
+  inherited;
   FPI               := TPlatform_Instance.Create;
   FBlind            := TList.Create;
   FScript_Torpedo   := TList.Create;
@@ -165,6 +173,7 @@ begin
   FVehicle          := TVehicle_Definition.Create;
   FAspectPOH        := TList.Create;
   FLaunchs          := TList.Create;
+  FMyTorpedoOnBoard := True;
 end;
 
 destructor TTorpedo_On_Board.Destroy;
@@ -202,13 +211,14 @@ end;
 
 constructor TMine_On_Board.Create;
 begin
+   inherited;
    FPI            := TPlatform_Instance.Create;
    FPOD           := TList.Create;
    FBlind         := TList.Create;
    FScript_Mine   := TList.Create;
    FPattern_Mine  := TList.Create;
    FVehicle       := TVehicle_Definition.Create;
-
+   FMyMineOnBoard := True;
 end;
 
 destructor TMine_On_Board.Destroy;
@@ -264,8 +274,10 @@ end;
 
 constructor TBomb_Definition.Create;
 begin
+  inherited;
   FPoint := TPoint_Effect_On_Board.Create;
   FPOH   := TList.Create;
+  FMyBombOnBoard := True;
 end;
 
 destructor TBomb_Definition.Destroy;
@@ -287,9 +299,11 @@ end;
 
 constructor TGun_Definition.Create;
 begin
+  inherited;
   FPoint    := TPoint_Effect_On_Board.Create;
   FBlind    := TList.Create;
   FPOH      := TList.Create;
+  FMyGunDefinition := True
 end;
 
 destructor TGun_Definition.Destroy;

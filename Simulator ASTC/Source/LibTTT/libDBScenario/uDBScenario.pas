@@ -1187,6 +1187,7 @@ procedure TT3DBScenario.SetBombByRole(aList: TList);
 var
   j: integer;
   Bomb: TObject;
+  isDepthCharge: Boolean;
 begin
   for j := 0 to aList.Count - 1 do
   begin
@@ -1197,6 +1198,8 @@ begin
 
     if Bomb is TBomb_Definition then
     begin
+      isDepthCharge := Integer(TBomb_Definition(Bomb).FData.Bomb_Type) = 1;
+
       case vGameDataSetting.Role of
         1:
         begin
@@ -1204,13 +1207,21 @@ begin
           TBomb_Definition(Bomb).FMyBombOnBoard := False;
           {$ENDREGION}
         end;
+        2:
+        begin
+          {$REGION ' AtasAir '}
+          // bomb biasa tampil, depth charge disembunyikan
+          TBomb_Definition(Bomb).FMyBombOnBoard := not isDepthCharge;
+          {$ENDREGION}
+        end;
         3:
         begin
           {$REGION ' BawahAir '}
-          TBomb_Definition(Bomb).FMyBombOnBoard := False;
+          // depth charge tampil, bomb biasa disembunyikan
+          TBomb_Definition(Bomb).FMyBombOnBoard := isDepthCharge;
           {$ENDREGION}
-        end
-        else
+        end;
+      else
         begin
           TBomb_Definition(Bomb).FMyBombOnBoard := True;
         end;

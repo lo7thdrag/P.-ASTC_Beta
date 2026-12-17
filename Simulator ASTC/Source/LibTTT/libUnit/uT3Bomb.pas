@@ -653,18 +653,25 @@ begin
 end;
 
 procedure TT3Bomb.Draw(aCnv: tCanvas);
+var
+  isDepth : Boolean;
 begin
   if not (isInstructor or isWasdal) then
   begin
-//    if not (Self is TT3Mine) then
-//    begin
-//      if vGameDataSetting.Role in [1, 3] then
-//        Exit;
-//
-//      if (UnitDefinition is TBomb_Definition) and
-//         not TBomb_Definition(UnitDefinition).FMyBombOnBoard then
-//        Exit;
-//    end;
+    if UnitDefinition is TBomb_Definition then
+    begin
+      if not TBomb_Definition(UnitDefinition).FMyBombOnBoard then
+        Exit;
+
+      // pengaman jika flag tidak terisi (misalnya dari snapshot)
+      isDepth := Integer(TBomb_Definition(UnitDefinition).FData.Bomb_Type) = 1;
+
+       case vGameDataSetting.Role of
+        1    : Exit;
+        2    : if isDepth then Exit;
+        3    : if not isDepth then Exit;
+      end;
+    end;
   end;
 
   inherited;
